@@ -1,24 +1,27 @@
 class Solution {
     public boolean isPalindrome(String s) {
-        String clean = "";
+        int n=s.length();
+        int left=0;
+        int right=n-1;
+        while(left<right){
+            while(left<right && !Character.isLetterOrDigit(s.charAt(left))){
+                left++;
 
-        for (int k = 0; k < s.length(); k++) {
-            char ch = s.charAt(k);
-
-            if (Character.isLetterOrDigit(ch)) {
-                clean += Character.toLowerCase(ch);
             }
-        }
-        int i=0;
-        int j=clean.length()-1;
-        while(i<j){
-            if(clean.charAt(i)!=clean.charAt(j)){
+            while(left<right && !Character.isLetterOrDigit(s.charAt(right))){
+                right--;
+
+            }
+            if(Character.toLowerCase(s.charAt(left))!=
+                    Character.toLowerCase(s.charAt(right))
+                ){
                 return false;
             }
-            i++;
-            j--;
-            
+            left++;
+            right--;
         }
+            
+        
         return true;
         
     }
